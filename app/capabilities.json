@@ -1,0 +1,5 @@
+{
+  "db": { "rules": [{ "path": "", "read": "owner", "write": "owner" }] },
+  "sample": { "webSearch": true },
+  "downloads": {}
+}
