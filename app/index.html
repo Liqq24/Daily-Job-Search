@@ -450,7 +450,10 @@ ${xs.map((x,i)=>`ADVERT ${i+1}: ${x.title} | ${x.company} | ${x.place}\n<<<\n${x
 Reply with only a JSON array, one object for each advert in order:
 [{"advert":1,"keep":true,"fit":"strong | good | stretch","why":"why it suits this person","gap":"the main requirement missing or unclear, or null","mode":"On site | Hybrid | Remote | null","contract":"e.g. Full-time, permanent, or null","salary":"as written, or null","deadline":"YYYY-MM-DD or null","deadlineWords":null}]`}
 async function searchIndeed(signal,step){
-  let note='',fresh=0;
+  let note='',fresh=0;const clock=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  // after a refusal Indeed is left alone for three hours, so that asking again does not make it worse
+  const rest=+cfg.indeedRest||0;if(rest>Date.now()&&rest<Date.now()+4*36e5)return{fresh,note:'Indeed refused earlier, so only the web was searched. The app tries Indeed again after '+clock(rest)+'.'};
+  const refused=async e=>{const until=Date.now()+3*36e5;await saveCfg({indeedRest:until,indeedError:{at:new Date().toISOString(),code:str(e?.code,60),text:str(e?.message,300)}}).catch(()=>{});return'Indeed is refusing searches for now. The app leaves it alone until '+clock(until)+', then goes on where it stopped.'};
   try{
     let ws=words(cfg.indeedWords,8),cc=cfg.indeedCountry||'';
     if(!ws.length||!cc){step('Indeed: choosing search words…');const r=await sample.json(wordsPrompt(),{signal});ws=ws.length?ws:words(list(r?.words,8).map(x=>str(x,60)).join(','),8);cc=cc||(/^[a-z]{2}$/i.test(r?.country||'')?r.country.toUpperCase():'');
@@ -467,7 +470,7 @@ async function searchIndeed(signal,step){
       try{t=await ask()}catch(e){if(signal.aborted)break;const busy=c=>['tool_error','upstream_error','server_unavailable','rate_limited'].includes(c);
         if(!busy(e?.code)){note=indFail(e?.code);break}
         step('Indeed is busy. Waiting a little…');await pause(20000);if(signal.aborted)break;
-        try{t=await ask()}catch(e2){if(!signal.aborted)note=busy(e2?.code)?'Indeed is refusing more searches for now. The next search goes on where this one stopped.':indFail(e2?.code);break}}
+        try{t=await ask()}catch(e2){if(!signal.aborted)note=busy(e2?.code)?await refused(e2):indFail(e2?.code);break}}
       n++;for(const r of indList(t))if(r.posted>=old&&r.posted<=iso()&&!found.has(key(r)))found.set(key(r),{...r,area:x[2]});
     }
     if(n)await saveCfg({indeedNext:(from+n)%all}).catch(()=>{});if(signal.aborted)return{fresh,note:''};
