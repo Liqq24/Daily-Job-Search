@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/37015753/README.md)
 # Daily job search
 
 A private job search page that runs inside your own Claude account. Press one button and Claude searches the web for new adverts that fit your profile, in the cities and remote options you choose. It can also write a CV for each job and save it as PDF or Word.
@@ -12,6 +11,8 @@ This is an independent project. It is not made or endorsed by Anthropic.
 - Keeps jobs with no confirmed date in a separate list, because they are often out of date
 - Lets you save, hide or mark jobs as applied, and tidies away old ones
 - Writes a CV for a job in the language of the advert, using only the facts you give it
+- Prepares an application: cover letter, experience summary, work history, answers to questions on the form and a typical salary range, ready to copy
+- Can also search Indeed, if you connect it (optional)
 
 ## What you need
 
@@ -29,18 +30,29 @@ Opening `index.html` straight from your computer, or hosting it on GitHub Pages,
 
 4. Open the link, fill in the setup form and press **Search now**. Claude asks for your permission the first time.
 
+### Add Indeed (optional)
+
+1. Connect **Indeed** in your Claude connector settings. You need an Indeed account.
+2. In the app, scroll down to **Rules** and switch on **Also search Indeed**.
+3. Press **Search now** and allow the page to use Indeed when Claude asks.
+
+Short search words work best. Leave the box empty and Claude picks them for you. Indeed covers some countries and kinds of work better than others, so the web search always runs as well.
+
+### On your phone
+
 To keep it on an iPhone, open the link in Safari and choose **Share > Add to Home Screen**.
 
 ## Good to know
 
 - **It uses your Claude limits.** Every search and every CV counts towards your own plan. More places means more use.
 - **It cannot open adverts.** It works from search results, so some links will be dead. Always open the advert before you apply.
-- **Check every CV.** Claude is told not to invent anything, but it can still make mistakes. Read the "Check before you send it" notes.
+- **Check every CV and application.** Claude is told not to invent anything, but it can still make mistakes. Read the notes it adds. The salary range is only what similar jobs seem to pay, not advice.
+- **You send applications yourself.** The app never fills in or submits a form.
 - **PDF letters.** The PDF font covers Latin, Greek and Cyrillic. For other scripts, save as Word.
 
 ## Your data
 
-Your profile, CV and jobs are stored with your own artifact, which starts private. They are not in this repository, and its author cannot see them. Your profile is sent to Claude with each search, and your CV text when you press **Write CV**. The CV text is not used in web searches.
+Your profile, CV and jobs are stored with your own artifact, which starts private. They are not in this repository, and its author cannot see them. Your profile is sent to Claude with each search, and your CV text when you press **Write CV** or **Prepare application**. The CV text is not used in web searches. If you switch on Indeed, your search words and places are sent to Indeed.
 
 Never add your own CV or profile to a public copy of this repository.
 
@@ -49,7 +61,7 @@ Never add your own CV or profile to a public copy of this repository.
 | File | What it is |
 |---|---|
 | `app/index.html` | The whole app |
-| `app/capabilities.json` | What the page is allowed to use: private storage, Claude with web search, saving files |
+| `app/capabilities.json` | What the page is allowed to use: private storage, Claude with web search, saving files, and the Indeed connector |
 | `app/fonts/` | The font used in PDF files, with its measurements |
 
 ## Using this project

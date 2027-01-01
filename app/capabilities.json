@@ -1,5 +1,6 @@
 {
   "db": { "rules": [{ "path": "", "read": "owner", "write": "owner" }] },
   "sample": { "webSearch": true },
-  "downloads": {}
+  "downloads": {},
+  "mcp": { "servers": [{ "server": "Indeed", "tools": ["search_jobs", "get_job_details"] }] }
 }
