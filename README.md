@@ -36,7 +36,7 @@ Opening `index.html` straight from your computer, or hosting it on GitHub Pages,
 2. In the app, scroll down to **Rules** and switch on **Also search Indeed**.
 3. Press **Search now** and allow the page to use Indeed when Claude asks.
 
-Short search words work best. Leave the box empty and Claude picks them for you. Indeed covers some countries and kinds of work better than others, so the web search always runs as well.
+Short search words work best. Leave the box empty and Claude picks them for you. Indeed limits how often it can be asked, so each search tries 12 combinations of word and place, and the next one goes on from there. Indeed covers some countries and kinds of work better than others, so the web search always runs as well.
 
 ### On your phone
 
